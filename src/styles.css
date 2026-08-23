@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #241417;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(163, 18, 63, 0.07), transparent 30%),
+    radial-gradient(circle at 88% 90%, rgba(163, 18, 63, 0.05), transparent 35%),
+    #faf7f6;
+  background-attachment: fixed;
+}
+
+/* ============================================================
+   LIGHT GLASSMORPHISM DESIGN SYSTEM
+   White frosted panels, bright maroon buttons + icons/accents.
+   Kariobangi South Primary & Junior School.
+
+   Both ".neu-*" (legacy name) and ".glass-*" (current name) classes
+   are defined identically below -- older pages in this codebase still
+   use the neu-* class names, newer pages use glass-*. Keep both in
+   sync if you change the look; do not delete either set.
+   ============================================================ */
+
+.neu-card,
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(36, 20, 23, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(36, 20, 23, 0.08);
+}
+
+/* Shared chrome for both <input> and <select> */
+.neu-input,
+.glass-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(36, 20, 23, 0.12);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  color: #241417;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.neu-input::placeholder,
+.glass-input::placeholder {
+  color: #8a7a7c;
+}
+.neu-input:focus,
+.glass-input:focus {
+  border-color: #a3123f;
+  box-shadow: 0 0 0 3px rgba(163, 18, 63, 0.14);
+}
+
+/* select-specific: real custom arrow, no native OS chrome */
+select.neu-input,
+select.glass-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%238a7a7c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 18px;
+  cursor: pointer;
+}
+select.neu-input:hover,
+select.glass-input:hover {
+  border-color: rgba(163, 18, 63, 0.3);
+}
+select.neu-input:focus,
+select.glass-input:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23a3123f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+select.neu-input option,
+select.glass-input option {
+  background: #ffffff;
+  color: #241417;
+}
+
+.neu-btn,
+.glass-btn {
+  background: #a3123f;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(163, 18, 63, 0.28);
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+.neu-btn:hover,
+.glass-btn:hover {
+  background: #c31650;
+  box-shadow: 0 8px 22px rgba(163, 18, 63, 0.38);
+}
+.neu-btn:active,
+.glass-btn:active {
+  background: #810f33;
+  transform: translateY(1px);
+}
+.neu-btn:disabled,
+.glass-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.neu-btn-sm,
+.glass-btn-sm {
+  background: rgba(163, 18, 63, 0.08);
+  color: #a3123f;
+  border: 1px solid rgba(163, 18, 63, 0.25);
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+.neu-btn-sm:hover,
+.glass-btn-sm:hover {
+  background: rgba(163, 18, 63, 0.16);
+  border-color: rgba(163, 18, 63, 0.4);
+}
+
+/* Marklist / Analysis segmented tab control */
+.tab-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(36, 20, 23, 0.1);
+  color: #6b5b5d;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn-active {
+  background: #a3123f;
+  border-color: #a3123f;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(163, 18, 63, 0.3);
+}
+
+.neu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.neu-badge-open {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.neu-badge-closed {
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.neu-accent-top {
+  border-top: 2px solid #a3123f;
+}
+.neu-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8a7a7c;
+  font-weight: 700;
+}
+.neu-panel-title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(36, 20, 23, 0.1);
+  color: #241417;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Mobile bottom tab bar (Shell.tsx) -- primary nav for phone-only
+   teachers. Hidden on lg+ where the sidebar takes over. */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(36, 20, 23, 0.08);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem 0.25rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #8a7a7c;
+}
+.bottom-nav-item-active {
+  color: #a3123f;
+}
